@@ -71,6 +71,8 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .intro h2{font-size:20px;line-height:1.45;font-weight:700;margin:0}
 .intro .src{font-size:12px;color:var(--muted);margin:0}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -975,6 +977,7 @@ $("backBtn").addEventListener("click",function(){
   btn.addEventListener('click',function(){
     try{var a=JSON.parse(localStorage.getItem(K))||[];a.push({type:'start',at:new Date().toISOString(),src:new URLSearchParams(location.search).get('src')||''});localStorage.setItem(K,JSON.stringify(a));}catch(e){}
     intro.classList.add('hidden');form.classList.remove('hidden');
+    try{history.pushState({step:'start'},'','/start'+location.search);}catch(e){}
     var f=form.querySelector('input,button');if(f)f.focus();
   });
 })();
